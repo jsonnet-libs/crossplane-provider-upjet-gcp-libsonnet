@@ -1,0 +1,10 @@
+---
+permalink: /upbound-provider-gcp/cluster/firebaserules/v1beta1/
+---
+
+# firebaserules.v1beta1
+
+
+
+* [release](release.md)
+* [ruleset](ruleset.md)

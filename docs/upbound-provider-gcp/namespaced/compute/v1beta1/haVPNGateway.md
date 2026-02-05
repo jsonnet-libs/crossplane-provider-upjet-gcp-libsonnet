@@ -1,0 +1,950 @@
+---
+permalink: /upbound-provider-gcp/namespaced/compute/v1beta1/haVPNGateway/
+---
+
+# compute.v1beta1.haVPNGateway
+
+"HaVPNGateway is the Schema for the HaVPNGateways API. Represents a VPN gateway running in GCP."
+
+## Index
+
+* [`fn new(name)`](#fn-new)
+* [`obj metadata`](#obj-metadata)
+  * [`fn withAnnotations(annotations)`](#fn-metadatawithannotations)
+  * [`fn withAnnotationsMixin(annotations)`](#fn-metadatawithannotationsmixin)
+  * [`fn withClusterName(clusterName)`](#fn-metadatawithclustername)
+  * [`fn withCreationTimestamp(creationTimestamp)`](#fn-metadatawithcreationtimestamp)
+  * [`fn withDeletionGracePeriodSeconds(deletionGracePeriodSeconds)`](#fn-metadatawithdeletiongraceperiodseconds)
+  * [`fn withDeletionTimestamp(deletionTimestamp)`](#fn-metadatawithdeletiontimestamp)
+  * [`fn withFinalizers(finalizers)`](#fn-metadatawithfinalizers)
+  * [`fn withFinalizersMixin(finalizers)`](#fn-metadatawithfinalizersmixin)
+  * [`fn withGenerateName(generateName)`](#fn-metadatawithgeneratename)
+  * [`fn withGeneration(generation)`](#fn-metadatawithgeneration)
+  * [`fn withLabels(labels)`](#fn-metadatawithlabels)
+  * [`fn withLabelsMixin(labels)`](#fn-metadatawithlabelsmixin)
+  * [`fn withName(name)`](#fn-metadatawithname)
+  * [`fn withNamespace(namespace)`](#fn-metadatawithnamespace)
+  * [`fn withOwnerReferences(ownerReferences)`](#fn-metadatawithownerreferences)
+  * [`fn withOwnerReferencesMixin(ownerReferences)`](#fn-metadatawithownerreferencesmixin)
+  * [`fn withResourceVersion(resourceVersion)`](#fn-metadatawithresourceversion)
+  * [`fn withSelfLink(selfLink)`](#fn-metadatawithselflink)
+  * [`fn withUid(uid)`](#fn-metadatawithuid)
+* [`obj spec`](#obj-spec)
+  * [`fn withManagementPolicies(managementPolicies)`](#fn-specwithmanagementpolicies)
+  * [`fn withManagementPoliciesMixin(managementPolicies)`](#fn-specwithmanagementpoliciesmixin)
+  * [`obj spec.forProvider`](#obj-specforprovider)
+    * [`fn withDescription(description)`](#fn-specforproviderwithdescription)
+    * [`fn withGatewayIpVersion(gatewayIpVersion)`](#fn-specforproviderwithgatewayipversion)
+    * [`fn withLabels(labels)`](#fn-specforproviderwithlabels)
+    * [`fn withLabelsMixin(labels)`](#fn-specforproviderwithlabelsmixin)
+    * [`fn withNetwork(network)`](#fn-specforproviderwithnetwork)
+    * [`fn withProject(project)`](#fn-specforproviderwithproject)
+    * [`fn withRegion(region)`](#fn-specforproviderwithregion)
+    * [`fn withStackType(stackType)`](#fn-specforproviderwithstacktype)
+    * [`fn withVpnInterfaces(vpnInterfaces)`](#fn-specforproviderwithvpninterfaces)
+    * [`fn withVpnInterfacesMixin(vpnInterfaces)`](#fn-specforproviderwithvpninterfacesmixin)
+    * [`obj spec.forProvider.networkRef`](#obj-specforprovidernetworkref)
+      * [`fn withName(name)`](#fn-specforprovidernetworkrefwithname)
+      * [`fn withNamespace(namespace)`](#fn-specforprovidernetworkrefwithnamespace)
+      * [`obj spec.forProvider.networkRef.policy`](#obj-specforprovidernetworkrefpolicy)
+        * [`fn withResolution(resolution)`](#fn-specforprovidernetworkrefpolicywithresolution)
+        * [`fn withResolve(resolve)`](#fn-specforprovidernetworkrefpolicywithresolve)
+    * [`obj spec.forProvider.networkSelector`](#obj-specforprovidernetworkselector)
+      * [`fn withMatchControllerRef(matchControllerRef)`](#fn-specforprovidernetworkselectorwithmatchcontrollerref)
+      * [`fn withMatchLabels(matchLabels)`](#fn-specforprovidernetworkselectorwithmatchlabels)
+      * [`fn withMatchLabelsMixin(matchLabels)`](#fn-specforprovidernetworkselectorwithmatchlabelsmixin)
+      * [`fn withNamespace(namespace)`](#fn-specforprovidernetworkselectorwithnamespace)
+      * [`obj spec.forProvider.networkSelector.policy`](#obj-specforprovidernetworkselectorpolicy)
+        * [`fn withResolution(resolution)`](#fn-specforprovidernetworkselectorpolicywithresolution)
+        * [`fn withResolve(resolve)`](#fn-specforprovidernetworkselectorpolicywithresolve)
+    * [`obj spec.forProvider.vpnInterfaces`](#obj-specforprovidervpninterfaces)
+      * [`fn withId(id)`](#fn-specforprovidervpninterfaceswithid)
+      * [`fn withInterconnectAttachment(interconnectAttachment)`](#fn-specforprovidervpninterfaceswithinterconnectattachment)
+      * [`obj spec.forProvider.vpnInterfaces.interconnectAttachmentRef`](#obj-specforprovidervpninterfacesinterconnectattachmentref)
+        * [`fn withName(name)`](#fn-specforprovidervpninterfacesinterconnectattachmentrefwithname)
+        * [`fn withNamespace(namespace)`](#fn-specforprovidervpninterfacesinterconnectattachmentrefwithnamespace)
+        * [`obj spec.forProvider.vpnInterfaces.interconnectAttachmentRef.policy`](#obj-specforprovidervpninterfacesinterconnectattachmentrefpolicy)
+          * [`fn withResolution(resolution)`](#fn-specforprovidervpninterfacesinterconnectattachmentrefpolicywithresolution)
+          * [`fn withResolve(resolve)`](#fn-specforprovidervpninterfacesinterconnectattachmentrefpolicywithresolve)
+      * [`obj spec.forProvider.vpnInterfaces.interconnectAttachmentSelector`](#obj-specforprovidervpninterfacesinterconnectattachmentselector)
+        * [`fn withMatchControllerRef(matchControllerRef)`](#fn-specforprovidervpninterfacesinterconnectattachmentselectorwithmatchcontrollerref)
+        * [`fn withMatchLabels(matchLabels)`](#fn-specforprovidervpninterfacesinterconnectattachmentselectorwithmatchlabels)
+        * [`fn withMatchLabelsMixin(matchLabels)`](#fn-specforprovidervpninterfacesinterconnectattachmentselectorwithmatchlabelsmixin)
+        * [`fn withNamespace(namespace)`](#fn-specforprovidervpninterfacesinterconnectattachmentselectorwithnamespace)
+        * [`obj spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.policy`](#obj-specforprovidervpninterfacesinterconnectattachmentselectorpolicy)
+          * [`fn withResolution(resolution)`](#fn-specforprovidervpninterfacesinterconnectattachmentselectorpolicywithresolution)
+          * [`fn withResolve(resolve)`](#fn-specforprovidervpninterfacesinterconnectattachmentselectorpolicywithresolve)
+  * [`obj spec.initProvider`](#obj-specinitprovider)
+    * [`fn withDescription(description)`](#fn-specinitproviderwithdescription)
+    * [`fn withGatewayIpVersion(gatewayIpVersion)`](#fn-specinitproviderwithgatewayipversion)
+    * [`fn withLabels(labels)`](#fn-specinitproviderwithlabels)
+    * [`fn withLabelsMixin(labels)`](#fn-specinitproviderwithlabelsmixin)
+    * [`fn withNetwork(network)`](#fn-specinitproviderwithnetwork)
+    * [`fn withProject(project)`](#fn-specinitproviderwithproject)
+    * [`fn withStackType(stackType)`](#fn-specinitproviderwithstacktype)
+    * [`fn withVpnInterfaces(vpnInterfaces)`](#fn-specinitproviderwithvpninterfaces)
+    * [`fn withVpnInterfacesMixin(vpnInterfaces)`](#fn-specinitproviderwithvpninterfacesmixin)
+    * [`obj spec.initProvider.networkRef`](#obj-specinitprovidernetworkref)
+      * [`fn withName(name)`](#fn-specinitprovidernetworkrefwithname)
+      * [`fn withNamespace(namespace)`](#fn-specinitprovidernetworkrefwithnamespace)
+      * [`obj spec.initProvider.networkRef.policy`](#obj-specinitprovidernetworkrefpolicy)
+        * [`fn withResolution(resolution)`](#fn-specinitprovidernetworkrefpolicywithresolution)
+        * [`fn withResolve(resolve)`](#fn-specinitprovidernetworkrefpolicywithresolve)
+    * [`obj spec.initProvider.networkSelector`](#obj-specinitprovidernetworkselector)
+      * [`fn withMatchControllerRef(matchControllerRef)`](#fn-specinitprovidernetworkselectorwithmatchcontrollerref)
+      * [`fn withMatchLabels(matchLabels)`](#fn-specinitprovidernetworkselectorwithmatchlabels)
+      * [`fn withMatchLabelsMixin(matchLabels)`](#fn-specinitprovidernetworkselectorwithmatchlabelsmixin)
+      * [`fn withNamespace(namespace)`](#fn-specinitprovidernetworkselectorwithnamespace)
+      * [`obj spec.initProvider.networkSelector.policy`](#obj-specinitprovidernetworkselectorpolicy)
+        * [`fn withResolution(resolution)`](#fn-specinitprovidernetworkselectorpolicywithresolution)
+        * [`fn withResolve(resolve)`](#fn-specinitprovidernetworkselectorpolicywithresolve)
+    * [`obj spec.initProvider.vpnInterfaces`](#obj-specinitprovidervpninterfaces)
+      * [`fn withId(id)`](#fn-specinitprovidervpninterfaceswithid)
+      * [`fn withInterconnectAttachment(interconnectAttachment)`](#fn-specinitprovidervpninterfaceswithinterconnectattachment)
+      * [`obj spec.initProvider.vpnInterfaces.interconnectAttachmentRef`](#obj-specinitprovidervpninterfacesinterconnectattachmentref)
+        * [`fn withName(name)`](#fn-specinitprovidervpninterfacesinterconnectattachmentrefwithname)
+        * [`fn withNamespace(namespace)`](#fn-specinitprovidervpninterfacesinterconnectattachmentrefwithnamespace)
+        * [`obj spec.initProvider.vpnInterfaces.interconnectAttachmentRef.policy`](#obj-specinitprovidervpninterfacesinterconnectattachmentrefpolicy)
+          * [`fn withResolution(resolution)`](#fn-specinitprovidervpninterfacesinterconnectattachmentrefpolicywithresolution)
+          * [`fn withResolve(resolve)`](#fn-specinitprovidervpninterfacesinterconnectattachmentrefpolicywithresolve)
+      * [`obj spec.initProvider.vpnInterfaces.interconnectAttachmentSelector`](#obj-specinitprovidervpninterfacesinterconnectattachmentselector)
+        * [`fn withMatchControllerRef(matchControllerRef)`](#fn-specinitprovidervpninterfacesinterconnectattachmentselectorwithmatchcontrollerref)
+        * [`fn withMatchLabels(matchLabels)`](#fn-specinitprovidervpninterfacesinterconnectattachmentselectorwithmatchlabels)
+        * [`fn withMatchLabelsMixin(matchLabels)`](#fn-specinitprovidervpninterfacesinterconnectattachmentselectorwithmatchlabelsmixin)
+        * [`fn withNamespace(namespace)`](#fn-specinitprovidervpninterfacesinterconnectattachmentselectorwithnamespace)
+        * [`obj spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.policy`](#obj-specinitprovidervpninterfacesinterconnectattachmentselectorpolicy)
+          * [`fn withResolution(resolution)`](#fn-specinitprovidervpninterfacesinterconnectattachmentselectorpolicywithresolution)
+          * [`fn withResolve(resolve)`](#fn-specinitprovidervpninterfacesinterconnectattachmentselectorpolicywithresolve)
+  * [`obj spec.providerConfigRef`](#obj-specproviderconfigref)
+    * [`fn withKind(kind)`](#fn-specproviderconfigrefwithkind)
+    * [`fn withName(name)`](#fn-specproviderconfigrefwithname)
+  * [`obj spec.writeConnectionSecretToRef`](#obj-specwriteconnectionsecrettoref)
+    * [`fn withName(name)`](#fn-specwriteconnectionsecrettorefwithname)
+
+## Fields
+
+### fn new
+
+```ts
+new(name)
+```
+
+new returns an instance of HaVPNGateway
+
+## obj metadata
+
+"ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create."
+
+### fn metadata.withAnnotations
+
+```ts
+withAnnotations(annotations)
+```
+
+"Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: http://kubernetes.io/docs/user-guide/annotations"
+
+### fn metadata.withAnnotationsMixin
+
+```ts
+withAnnotationsMixin(annotations)
+```
+
+"Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: http://kubernetes.io/docs/user-guide/annotations"
+
+**Note:** This function appends passed data to existing values
+
+### fn metadata.withClusterName
+
+```ts
+withClusterName(clusterName)
+```
+
+"The name of the cluster which the object belongs to. This is used to distinguish resources with same name and namespace in different clusters. This field is not set anywhere right now and apiserver is going to ignore it if set in create or update request."
+
+### fn metadata.withCreationTimestamp
+
+```ts
+withCreationTimestamp(creationTimestamp)
+```
+
+"Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers."
+
+### fn metadata.withDeletionGracePeriodSeconds
+
+```ts
+withDeletionGracePeriodSeconds(deletionGracePeriodSeconds)
+```
+
+"Number of seconds allowed for this object to gracefully terminate before it will be removed from the system. Only set when deletionTimestamp is also set. May only be shortened. Read-only."
+
+### fn metadata.withDeletionTimestamp
+
+```ts
+withDeletionTimestamp(deletionTimestamp)
+```
+
+"Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers."
+
+### fn metadata.withFinalizers
+
+```ts
+withFinalizers(finalizers)
+```
+
+"Must be empty before the object is deleted from the registry. Each entry is an identifier for the responsible component that will remove the entry from the list. If the deletionTimestamp of the object is non-nil, entries in this list can only be removed. Finalizers may be processed and removed in any order.  Order is NOT enforced because it introduces significant risk of stuck finalizers. finalizers is a shared field, any actor with permission can reorder it. If the finalizer list is processed in order, then this can lead to a situation in which the component responsible for the first finalizer in the list is waiting for a signal (field value, external system, or other) produced by a component responsible for a finalizer later in the list, resulting in a deadlock. Without enforced ordering finalizers are free to order amongst themselves and are not vulnerable to ordering changes in the list."
+
+### fn metadata.withFinalizersMixin
+
+```ts
+withFinalizersMixin(finalizers)
+```
+
+"Must be empty before the object is deleted from the registry. Each entry is an identifier for the responsible component that will remove the entry from the list. If the deletionTimestamp of the object is non-nil, entries in this list can only be removed. Finalizers may be processed and removed in any order.  Order is NOT enforced because it introduces significant risk of stuck finalizers. finalizers is a shared field, any actor with permission can reorder it. If the finalizer list is processed in order, then this can lead to a situation in which the component responsible for the first finalizer in the list is waiting for a signal (field value, external system, or other) produced by a component responsible for a finalizer later in the list, resulting in a deadlock. Without enforced ordering finalizers are free to order amongst themselves and are not vulnerable to ordering changes in the list."
+
+**Note:** This function appends passed data to existing values
+
+### fn metadata.withGenerateName
+
+```ts
+withGenerateName(generateName)
+```
+
+"GenerateName is an optional prefix, used by the server, to generate a unique name ONLY IF the Name field has not been provided. If this field is used, the name returned to the client will be different than the name passed. This value will also be combined with a unique suffix. The provided value has the same validation rules as the Name field, and may be truncated by the length of the suffix required to make the value unique on the server.\n\nIf this field is specified and the generated name exists, the server will NOT return a 409 - instead, it will either return 201 Created or 500 with Reason ServerTimeout indicating a unique name could not be found in the time allotted, and the client should retry (optionally after the time indicated in the Retry-After header).\n\nApplied only if Name is not specified. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#idempotency"
+
+### fn metadata.withGeneration
+
+```ts
+withGeneration(generation)
+```
+
+"A sequence number representing a specific generation of the desired state. Populated by the system. Read-only."
+
+### fn metadata.withLabels
+
+```ts
+withLabels(labels)
+```
+
+"Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: http://kubernetes.io/docs/user-guide/labels"
+
+### fn metadata.withLabelsMixin
+
+```ts
+withLabelsMixin(labels)
+```
+
+"Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: http://kubernetes.io/docs/user-guide/labels"
+
+**Note:** This function appends passed data to existing values
+
+### fn metadata.withName
+
+```ts
+withName(name)
+```
+
+"Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: http://kubernetes.io/docs/user-guide/identifiers#names"
+
+### fn metadata.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the \"default\" namespace, but \"default\" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: http://kubernetes.io/docs/user-guide/namespaces"
+
+### fn metadata.withOwnerReferences
+
+```ts
+withOwnerReferences(ownerReferences)
+```
+
+"List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller."
+
+### fn metadata.withOwnerReferencesMixin
+
+```ts
+withOwnerReferencesMixin(ownerReferences)
+```
+
+"List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller."
+
+**Note:** This function appends passed data to existing values
+
+### fn metadata.withResourceVersion
+
+```ts
+withResourceVersion(resourceVersion)
+```
+
+"An opaque value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server. They may only be valid for a particular resource or set of resources.\n\nPopulated by the system. Read-only. Value must be treated as opaque by clients and . More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency"
+
+### fn metadata.withSelfLink
+
+```ts
+withSelfLink(selfLink)
+```
+
+"SelfLink is a URL representing this object. Populated by the system. Read-only.\n\nDEPRECATED Kubernetes will stop propagating this field in 1.20 release and the field is planned to be removed in 1.21 release."
+
+### fn metadata.withUid
+
+```ts
+withUid(uid)
+```
+
+"UID is the unique in time and space value for this object. It is typically generated by the server on successful creation of a resource and is not allowed to change on PUT operations.\n\nPopulated by the system. Read-only. More info: http://kubernetes.io/docs/user-guide/identifiers#uids"
+
+## obj spec
+
+"HaVPNGatewaySpec defines the desired state of HaVPNGateway"
+
+### fn spec.withManagementPolicies
+
+```ts
+withManagementPolicies(managementPolicies)
+```
+
+"THIS IS A BETA FIELD. It is on by default but can be opted out\nthrough a Crossplane feature flag.\nManagementPolicies specify the array of actions Crossplane is allowed to\ntake on the managed and external resources.\nSee the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223\nand this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md"
+
+### fn spec.withManagementPoliciesMixin
+
+```ts
+withManagementPoliciesMixin(managementPolicies)
+```
+
+"THIS IS A BETA FIELD. It is on by default but can be opted out\nthrough a Crossplane feature flag.\nManagementPolicies specify the array of actions Crossplane is allowed to\ntake on the managed and external resources.\nSee the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223\nand this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md"
+
+**Note:** This function appends passed data to existing values
+
+## obj spec.forProvider
+
+
+
+### fn spec.forProvider.withDescription
+
+```ts
+withDescription(description)
+```
+
+"An optional description of this resource."
+
+### fn spec.forProvider.withGatewayIpVersion
+
+```ts
+withGatewayIpVersion(gatewayIpVersion)
+```
+
+"The IP family of the gateway IPs for the HA-VPN gateway interfaces. If not specified, IPV4 will be used.\nDefault value is IPV4.\nPossible values are: IPV4, IPV6."
+
+### fn spec.forProvider.withLabels
+
+```ts
+withLabels(labels)
+```
+
+"Labels for this resource. These can only be added or modified by the setLabels method.\nEach label key/value pair must comply with RFC1035. Label values may be empty."
+
+### fn spec.forProvider.withLabelsMixin
+
+```ts
+withLabelsMixin(labels)
+```
+
+"Labels for this resource. These can only be added or modified by the setLabels method.\nEach label key/value pair must comply with RFC1035. Label values may be empty."
+
+**Note:** This function appends passed data to existing values
+
+### fn spec.forProvider.withNetwork
+
+```ts
+withNetwork(network)
+```
+
+"The network this VPN gateway is accepting traffic for."
+
+### fn spec.forProvider.withProject
+
+```ts
+withProject(project)
+```
+
+"The ID of the project in which the resource belongs.\nIf it is not provided, the provider project is used."
+
+### fn spec.forProvider.withRegion
+
+```ts
+withRegion(region)
+```
+
+"The region this gateway should sit in."
+
+### fn spec.forProvider.withStackType
+
+```ts
+withStackType(stackType)
+```
+
+"The stack type for this VPN gateway to identify the IP protocols that are enabled.\nIf not specified, IPV4_ONLY will be used.\nDefault value is IPV4_ONLY.\nPossible values are: IPV4_ONLY, IPV4_IPV6, IPV6_ONLY."
+
+### fn spec.forProvider.withVpnInterfaces
+
+```ts
+withVpnInterfaces(vpnInterfaces)
+```
+
+"A list of interfaces on this VPN gateway.\nStructure is documented below."
+
+### fn spec.forProvider.withVpnInterfacesMixin
+
+```ts
+withVpnInterfacesMixin(vpnInterfaces)
+```
+
+"A list of interfaces on this VPN gateway.\nStructure is documented below."
+
+**Note:** This function appends passed data to existing values
+
+## obj spec.forProvider.networkRef
+
+"Reference to a Network in compute to populate network."
+
+### fn spec.forProvider.networkRef.withName
+
+```ts
+withName(name)
+```
+
+"Name of the referenced object."
+
+### fn spec.forProvider.networkRef.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace of the referenced object"
+
+## obj spec.forProvider.networkRef.policy
+
+"Policies for referencing."
+
+### fn spec.forProvider.networkRef.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.forProvider.networkRef.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.forProvider.networkSelector
+
+"Selector for a Network in compute to populate network."
+
+### fn spec.forProvider.networkSelector.withMatchControllerRef
+
+```ts
+withMatchControllerRef(matchControllerRef)
+```
+
+"MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected."
+
+### fn spec.forProvider.networkSelector.withMatchLabels
+
+```ts
+withMatchLabels(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+### fn spec.forProvider.networkSelector.withMatchLabelsMixin
+
+```ts
+withMatchLabelsMixin(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+**Note:** This function appends passed data to existing values
+
+### fn spec.forProvider.networkSelector.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace for the selector"
+
+## obj spec.forProvider.networkSelector.policy
+
+"Policies for selection."
+
+### fn spec.forProvider.networkSelector.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.forProvider.networkSelector.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.forProvider.vpnInterfaces
+
+"A list of interfaces on this VPN gateway.\nStructure is documented below."
+
+### fn spec.forProvider.vpnInterfaces.withId
+
+```ts
+withId(id)
+```
+
+"The numeric ID of this VPN gateway interface."
+
+### fn spec.forProvider.vpnInterfaces.withInterconnectAttachment
+
+```ts
+withInterconnectAttachment(interconnectAttachment)
+```
+
+"URL of the interconnect attachment resource. When the value\nof this field is present, the VPN Gateway will be used for\nIPsec-encrypted Cloud Interconnect; all Egress or Ingress\ntraffic for this VPN Gateway interface will go through the\nspecified interconnect attachment resource.\nNot currently available publicly."
+
+## obj spec.forProvider.vpnInterfaces.interconnectAttachmentRef
+
+"Reference to a InterconnectAttachment in compute to populate interconnectAttachment."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentRef.withName
+
+```ts
+withName(name)
+```
+
+"Name of the referenced object."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentRef.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace of the referenced object"
+
+## obj spec.forProvider.vpnInterfaces.interconnectAttachmentRef.policy
+
+"Policies for referencing."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentRef.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentRef.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.forProvider.vpnInterfaces.interconnectAttachmentSelector
+
+"Selector for a InterconnectAttachment in compute to populate interconnectAttachment."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.withMatchControllerRef
+
+```ts
+withMatchControllerRef(matchControllerRef)
+```
+
+"MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.withMatchLabels
+
+```ts
+withMatchLabels(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.withMatchLabelsMixin
+
+```ts
+withMatchLabelsMixin(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+**Note:** This function appends passed data to existing values
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace for the selector"
+
+## obj spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.policy
+
+"Policies for selection."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.forProvider.vpnInterfaces.interconnectAttachmentSelector.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.initProvider
+
+"THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler."
+
+### fn spec.initProvider.withDescription
+
+```ts
+withDescription(description)
+```
+
+"An optional description of this resource."
+
+### fn spec.initProvider.withGatewayIpVersion
+
+```ts
+withGatewayIpVersion(gatewayIpVersion)
+```
+
+"The IP family of the gateway IPs for the HA-VPN gateway interfaces. If not specified, IPV4 will be used.\nDefault value is IPV4.\nPossible values are: IPV4, IPV6."
+
+### fn spec.initProvider.withLabels
+
+```ts
+withLabels(labels)
+```
+
+"Labels for this resource. These can only be added or modified by the setLabels method.\nEach label key/value pair must comply with RFC1035. Label values may be empty."
+
+### fn spec.initProvider.withLabelsMixin
+
+```ts
+withLabelsMixin(labels)
+```
+
+"Labels for this resource. These can only be added or modified by the setLabels method.\nEach label key/value pair must comply with RFC1035. Label values may be empty."
+
+**Note:** This function appends passed data to existing values
+
+### fn spec.initProvider.withNetwork
+
+```ts
+withNetwork(network)
+```
+
+"The network this VPN gateway is accepting traffic for."
+
+### fn spec.initProvider.withProject
+
+```ts
+withProject(project)
+```
+
+"The ID of the project in which the resource belongs.\nIf it is not provided, the provider project is used."
+
+### fn spec.initProvider.withStackType
+
+```ts
+withStackType(stackType)
+```
+
+"The stack type for this VPN gateway to identify the IP protocols that are enabled.\nIf not specified, IPV4_ONLY will be used.\nDefault value is IPV4_ONLY.\nPossible values are: IPV4_ONLY, IPV4_IPV6, IPV6_ONLY."
+
+### fn spec.initProvider.withVpnInterfaces
+
+```ts
+withVpnInterfaces(vpnInterfaces)
+```
+
+"A list of interfaces on this VPN gateway.\nStructure is documented below."
+
+### fn spec.initProvider.withVpnInterfacesMixin
+
+```ts
+withVpnInterfacesMixin(vpnInterfaces)
+```
+
+"A list of interfaces on this VPN gateway.\nStructure is documented below."
+
+**Note:** This function appends passed data to existing values
+
+## obj spec.initProvider.networkRef
+
+"Reference to a Network in compute to populate network."
+
+### fn spec.initProvider.networkRef.withName
+
+```ts
+withName(name)
+```
+
+"Name of the referenced object."
+
+### fn spec.initProvider.networkRef.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace of the referenced object"
+
+## obj spec.initProvider.networkRef.policy
+
+"Policies for referencing."
+
+### fn spec.initProvider.networkRef.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.initProvider.networkRef.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.initProvider.networkSelector
+
+"Selector for a Network in compute to populate network."
+
+### fn spec.initProvider.networkSelector.withMatchControllerRef
+
+```ts
+withMatchControllerRef(matchControllerRef)
+```
+
+"MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected."
+
+### fn spec.initProvider.networkSelector.withMatchLabels
+
+```ts
+withMatchLabels(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+### fn spec.initProvider.networkSelector.withMatchLabelsMixin
+
+```ts
+withMatchLabelsMixin(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+**Note:** This function appends passed data to existing values
+
+### fn spec.initProvider.networkSelector.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace for the selector"
+
+## obj spec.initProvider.networkSelector.policy
+
+"Policies for selection."
+
+### fn spec.initProvider.networkSelector.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.initProvider.networkSelector.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.initProvider.vpnInterfaces
+
+"A list of interfaces on this VPN gateway.\nStructure is documented below."
+
+### fn spec.initProvider.vpnInterfaces.withId
+
+```ts
+withId(id)
+```
+
+"The numeric ID of this VPN gateway interface."
+
+### fn spec.initProvider.vpnInterfaces.withInterconnectAttachment
+
+```ts
+withInterconnectAttachment(interconnectAttachment)
+```
+
+"URL of the interconnect attachment resource. When the value\nof this field is present, the VPN Gateway will be used for\nIPsec-encrypted Cloud Interconnect; all Egress or Ingress\ntraffic for this VPN Gateway interface will go through the\nspecified interconnect attachment resource.\nNot currently available publicly."
+
+## obj spec.initProvider.vpnInterfaces.interconnectAttachmentRef
+
+"Reference to a InterconnectAttachment in compute to populate interconnectAttachment."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentRef.withName
+
+```ts
+withName(name)
+```
+
+"Name of the referenced object."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentRef.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace of the referenced object"
+
+## obj spec.initProvider.vpnInterfaces.interconnectAttachmentRef.policy
+
+"Policies for referencing."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentRef.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentRef.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.initProvider.vpnInterfaces.interconnectAttachmentSelector
+
+"Selector for a InterconnectAttachment in compute to populate interconnectAttachment."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.withMatchControllerRef
+
+```ts
+withMatchControllerRef(matchControllerRef)
+```
+
+"MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.withMatchLabels
+
+```ts
+withMatchLabels(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.withMatchLabelsMixin
+
+```ts
+withMatchLabelsMixin(matchLabels)
+```
+
+"MatchLabels ensures an object with matching labels is selected."
+
+**Note:** This function appends passed data to existing values
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.withNamespace
+
+```ts
+withNamespace(namespace)
+```
+
+"Namespace for the selector"
+
+## obj spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.policy
+
+"Policies for selection."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.policy.withResolution
+
+```ts
+withResolution(resolution)
+```
+
+"Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved."
+
+### fn spec.initProvider.vpnInterfaces.interconnectAttachmentSelector.policy.withResolve
+
+```ts
+withResolve(resolve)
+```
+
+"Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile."
+
+## obj spec.providerConfigRef
+
+"ProviderConfigReference specifies how the provider that will be used to\ncreate, observe, update, and delete this managed resource should be\nconfigured."
+
+### fn spec.providerConfigRef.withKind
+
+```ts
+withKind(kind)
+```
+
+"Kind of the referenced object."
+
+### fn spec.providerConfigRef.withName
+
+```ts
+withName(name)
+```
+
+"Name of the referenced object."
+
+## obj spec.writeConnectionSecretToRef
+
+"WriteConnectionSecretToReference specifies the namespace and name of a\nSecret to which any connection details for this managed resource should\nbe written. Connection details frequently include the endpoint, username,\nand password required to connect to the managed resource."
+
+### fn spec.writeConnectionSecretToRef.withName
+
+```ts
+withName(name)
+```
+
+"Name of the secret."
